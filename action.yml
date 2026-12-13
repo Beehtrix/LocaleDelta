@@ -1,0 +1,40 @@
+name: LocaleDelta
+description: Check a JSON translation for missing keys and variable regressions
+inputs:
+  source:
+    description: Source JSON path
+    required: true
+  target:
+    description: Translation JSON path
+    required: true
+  old-source:
+    description: Optional baseline source JSON path
+    default: ''
+  old-target:
+    description: Optional baseline translation JSON path
+    default: ''
+  syntax:
+    description: double or single
+    default: double
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        SOURCE_FILE: ${{ inputs.source }}
+        TARGET_FILE: ${{ inputs.target }}
+        OLD_SOURCE: ${{ inputs.old-source }}
+        OLD_TARGET: ${{ inputs.old-target }}
+        SYNTAX: ${{ inputs.syntax }}
+      run: |
+        args=("$SOURCE_FILE" "$TARGET_FILE")
+        if [[ -n "$OLD_SOURCE" || -n "$OLD_TARGET" ]]; then
+          [[ -n "$OLD_SOURCE" && -n "$OLD_TARGET" ]] || { echo "Supply both baseline paths"; exit 2; }
+          args+=(--base "$OLD_SOURCE" "$OLD_TARGET")
+        fi
+        case "$SYNTAX" in
+          single) args+=(--single) ;;
+          double) ;;
+          *) echo "Expected single or double"; exit 2 ;;
+        esac
+        node "$GITHUB_ACTION_PATH/cli.js" "${args[@]}"

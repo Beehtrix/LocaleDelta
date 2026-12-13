@@ -14,3 +14,10 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: node --test
+      - uses: ./
+        with:
+          source: examples/en.json
+          target: examples/previous.json
+          old-source: examples/en.json
+          old-target: examples/previous.json
+      - run: node scripts/build.js && git diff --exit-code docs/index.html

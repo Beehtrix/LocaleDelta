@@ -4,7 +4,36 @@
 
 Find **new** JSON translation mistakes in a pull request, even if hundreds of keys were already missing. No runtime dependencies. Runs offline.
 
-[Open the interactive demo](https://gabrieladia1979.github.io/LocaleDelta/) · [Reproduce sample findings](CASES.md) · [Contribute](CONTRIBUTING.md)
+[Open the interactive demo](https://gabrieladia1979.github.io/LocaleDelta/) · [Reproduce sample findings](https://github.com/gabrieladia1979/LocaleDelta/blob/main/CASES.md) · [Contribute](https://github.com/gabrieladia1979/LocaleDelta/blob/main/CONTRIBUTING.md)
+
+## Install from GitHub
+
+    npm install --save-dev https://github.com/gabrieladia1979/LocaleDelta/releases/download/v0.2.0/locale-delta-0.2.0.tgz
+    npx locale-delta locales/en.json locales/es.json
+
+## GitHub Actions
+
+Add this workflow under .github/workflows and adjust both paths. The default checks the full translation. To hide earlier findings, also supply old-source and old-target pointing to files from your baseline. Use syntax: single for {name} variables.
+
+```yaml
+name: Translations
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: gabrieladia1979/LocaleDelta@v0.2.0
+        with:
+          source: locales/en.json
+          target: locales/es.json
+```
+
 
 ## Quick start
 
@@ -37,5 +66,6 @@ No arrays, ICU plural rules, formatters, duplicate-key detection or linguistic r
 
 Desde esta carpeta, ejecutá los comandos de arriba. Los dos ejemplos con errores devuelven código 1 a propósito. Para probarlo en tu proyecto, reemplazá los archivos de ejemplo por el original y su traducción. No se envían datos a ningún servidor.
 
-See [contributing](CONTRIBUTING.md). MIT license.
+See [contributing](https://github.com/gabrieladia1979/LocaleDelta/blob/main/CONTRIBUTING.md). MIT license.
+
 
