@@ -8,7 +8,9 @@ Find **new** JSON translation mistakes in a pull request, even if hundreds of ke
 
 ## Install from GitHub
 
-    npm install --save-dev https://github.com/gabrieladia1979/LocaleDelta/releases/download/v0.2.0/locale-delta-0.2.0.tgz
+Download [locale-delta-0.2.0.tgz](https://github.com/gabrieladia1979/LocaleDelta/releases/download/v0.2.0/locale-delta-0.2.0.tgz) into your project directory. Check the SHA-256 against the [release](https://github.com/gabrieladia1979/LocaleDelta/releases/tag/v0.2.0). Install the local archive so npm versions that restrict remote URLs can use it. Keep the archive available for subsequent installs, or use the GitHub Action below.
+
+    npm install --save-dev ./locale-delta-0.2.0.tgz
     npx locale-delta locales/en.json locales/es.json
 
 ## GitHub Actions
@@ -67,5 +69,6 @@ No arrays, ICU plural rules, formatters, duplicate-key detection or linguistic r
 Desde esta carpeta, ejecutá los comandos de arriba. Los dos ejemplos con errores devuelven código 1 a propósito. Para probarlo en tu proyecto, reemplazá los archivos de ejemplo por el original y su traducción. No se envían datos a ningún servidor.
 
 See [contributing](https://github.com/gabrieladia1979/LocaleDelta/blob/main/CONTRIBUTING.md). MIT license.
+
 
 
